@@ -1,0 +1,13 @@
+{
+  "name": "rush-hour-cafe",
+  "version": "1.0.0",
+  "description": "Run a busy café and learn how websites survive heavy traffic",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "compare": "node compare.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

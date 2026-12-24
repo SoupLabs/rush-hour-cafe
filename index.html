@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rush Hour Café: learn how websites survive a crowd</title>
+<meta name="description" content="Run a busy café and discover how load balancing works.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 10h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z' fill='%23203a5c'/><path d='M23 13h2a3 3 0 0 1 0 7h-2' fill='none' stroke='%23203a5c' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Rush Hour Café</h1>
+  <p>You are the host. Decide where people line up, and see how many you can serve before they give up. Busy websites have the same problem.</p>
+  <a href="https://github.com/SoupLabs/rush-hour-cafe">Source on GitHub</a>
+</header>
+
+<div class="scenarios" id="scenarios" role="group" aria-label="Situation"></div>
+
+<main>
+  <section class="floor" aria-label="Café floor">
+    <canvas id="floor" role="img" aria-label="Animated view of customers lining up at the counter"></canvas>
+    <ul class="legend">
+      <li><i style="background:#8a5a3b"></i>Coffee, quick</li>
+      <li><i style="background:#d99a4e"></i>Latte, medium</li>
+      <li><i style="background:#3f8f7f"></i>Sandwich, slow</li>
+      <li><i class="ring"></i>Losing patience</li>
+    </ul>
+    <dl class="score">
+      <div><dt>Served</dt><dd id="served">0</dd></div>
+      <div><dt>Gave up</dt><dd id="lost">0</dd></div>
+      <div><dt>Average wait</dt><dd id="wait">0s</dd></div>
+      <div><dt>Shift left</dt><dd id="clock">180s</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="start" class="primary">New day</button>
+      <button id="pause">Pause</button>
+      <label>Speed <select id="speed"><option value="1">1x</option><option value="4" selected>4x</option><option value="12">12x</option></select></label>
+    </div>
+  </section>
+
+  <form id="controls">
+    <fieldset id="plans"><legend>Seating plan</legend></fieldset>
+    <fieldset>
+      <legend>The day</legend>
+      <label class="range">Baristas <output id="baristasOut"></output><input type="range" name="baristas" min="2" max="8"></label>
+      <label class="range">Customers a minute <output id="crowdOut"></output><input type="range" name="crowd" min="10" max="90" step="1"></label>
+      <label class="range">Turn away at line length <output id="lineLimitOut"></output><input type="range" name="lineLimit" min="0" max="8"></label>
+      <label><input type="checkbox" name="trainee"> One barista is a slow trainee</label>
+      <label><input type="checkbox" name="breakTime"> One barista leaves during the rush</label>
+      <label><input type="checkbox" name="watchful"> The host notices who is away</label>
+      <label><input type="checkbox" name="comeBack"> People who give up come back</label>
+    </fieldset>
+  </form>
+</main>
+
+<section class="results">
+  <h2>Which plan wins?</h2>
+  <p id="lesson"></p>
+  <table>
+    <caption>Average of 40 simulated days with the settings above</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Customers served</th><th scope="col">Average wait</th></tr></thead>
+    <tbody id="table"></tbody>
+  </table>
+</section>
+
+<section class="translate">
+  <h2>The same thing, in computers</h2>
+  <dl id="terms"></dl>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
